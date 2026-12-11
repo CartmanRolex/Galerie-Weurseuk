@@ -30,7 +30,7 @@ const exposition = readJson('exposition.json');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.readdirSync(root).forEach((entry) => {
-  if (['.git', 'dist', 'node_modules'].includes(entry)) return;
+  if (['.git', 'dist', 'node_modules', 'CLAUDE.md'].includes(entry)) return;
   fs.cpSync(path.join(root, entry), path.join(out, entry), { recursive: true });
 });
 
