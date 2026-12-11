@@ -6,7 +6,7 @@ in `CNAME`). Nothing of it runs on this Pi: the clone here is only for editing
 and pushing. Not listed on the Pi portal, on purpose.
 
 - GitHub: **CartmanRolex/Galerie-Weurseuk** (renamed from `Nalla-Galerie`; the
-  old remote URL still redirects, and the local folder keeps the old name).
+  local folder keeps the old name).
 - Site texts, user-facing docs and the CMS are in **French**;
   keep it that way. `ORGANISATION.md` (pages and editorial rules) is the
   reference for what each page must contain: read it before changing content
