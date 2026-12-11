@@ -60,9 +60,8 @@ Event status (À venir / En cours / Passée) uses today's date in
 through **DecapBridge** (git-gateway, PKCE); the `backend` block is generated
 by DecapBridge: do not edit it by hand. Every save is a commit on `main`
 authored `wersek Dessiner … via DecapBridge`, uploaded photos go to
-`images/`. `INSTALLER-LE-CMS.md` still describes the earlier Sveltia/Cloudflare
-setup and is outdated; `AJOUTER-UNE-OEUVRE.md` is the by-hand fallback for
-Nalla on github.com.
+`images/`. The DecapBridge site and Nalla's access are managed on the
+DecapBridge dashboard.
 
 Consequences:
 - **`git pull --rebase` before any work and before pushing**: Nalla commits
