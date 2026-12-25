@@ -55,13 +55,17 @@ function decorateShell(html) {
     .replace(/<a data-site-whatsapp href="[^"]*">[\s\S]*?<\/a>/g, () => whatsapp ? '<a data-site-whatsapp href="https://wa.me/' + whatsapp + '">' + esc(site.whatsapp_label || 'WhatsApp') + '</a>' : '')
     .replace(/<a class="foot-mail" data-site-email href="[^"]*">[\s\S]*?<\/a>/g, () => site.email ? '<a class="foot-mail" data-site-email href="mailto:' + esc(site.email) + '">' + esc(site.email) + '</a>' : '');
 }
+// Numéro de version tiré du contenu : un visiteur ne garde jamais un ancien style
+// ou un ancien script avec une page neuve.
+const version = (name) => require('crypto').createHash('sha1').update(fs.readFileSync(path.join(root, name))).digest('hex').slice(0, 8);
+const versioned = (html) => html.replace(/(<(?:script src|link rel="stylesheet" href)=")([\w-]+\.(?:js|css))"/g, (_, tag, name) => tag + name + '?v=' + version(name) + '"');
 // Titre de l'onglet et texte montré par Google : repris du titre et de
 // l'introduction de la page, donc modifiables dans le CMS sans champ de plus.
 function write(name, html, title, intro) {
   const head = html
     .replace(/<title>[\s\S]*?<\/title>/, () => '<title>' + esc(title) + '</title>')
     .replace(/<meta name="description"[^>]*>/, () => '<meta name="description" content="' + esc(intro || title) + '"/>');
-  fs.writeFileSync(path.join(out, name), removeDataScripts(decorateShell(head)));
+  fs.writeFileSync(path.join(out, name), versioned(removeDataScripts(decorateShell(head))));
 }
 const tab = (title) => [title, site.name].filter(Boolean).join(' · ');
 function source(name) { return fs.readFileSync(path.join(root, name), 'utf8'); }

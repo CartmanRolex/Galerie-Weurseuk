@@ -272,7 +272,7 @@ collections:
             name: menu
             widget: object
             collapsed: true
-            hint: "Des noms courts, pour que le menu tienne sur un téléphone. Le grand titre d'une page se change dans la page elle-même."
+            hint: "Des noms courts, pour que le menu tienne sur une ligne. Le grand titre d'une page se change dans la page elle-même."
             fields:
               - { label: Page des œuvres, name: works, widget: string, default: Œuvres }
               - { label: Page des artistes, name: artists, widget: string, default: Artistes }

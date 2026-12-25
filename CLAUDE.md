@@ -31,6 +31,8 @@ Content lives in JSON files; HTML pages are shells with empty mount points.
   second copy in a page script. `renderEditorial` switches to event cards when
   the page has `events`.
 - `atelier.html` and `nalla.html` are kept old URLs that redirect.
+- `menu.js`: menu folded behind a button up to 960px wide. The build adds a
+  content hash to CSS/JS URLs, so no visitor mixes a new page with an old style.
 - `reveal.js`: scroll fade-in (`.rv`). `style.css`: the only stylesheet.
   Fonts from Google Fonts; no framework, no npm, no `package.json`.
 
@@ -84,7 +86,8 @@ Consequences:
 `style.css` starts with the shared tokens: colours, one type scale (`--t-*`),
 one spacing unit (`--space`, `--gap`) and one 5/7 column axis (`--split`,
 heading left, content right). Reuse them instead of adding one-off values.
-Labels stay in sentence case. The painted stripe (`--liston`) appears once per
+Labels stay in sentence case. Judge mobile on 375x812 screens, not only on the
+absence of overflow. The painted stripe (`--liston`) appears once per
 page, under the opening. Catalogue works are never cropped.
 `.page-head` holds only `h1` + `.lead` and has the same height on every page.
 No button may link to another page of the site (the check enforces it), except the one

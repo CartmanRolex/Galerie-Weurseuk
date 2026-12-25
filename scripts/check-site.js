@@ -16,7 +16,7 @@ module.exports=function check(root,out){
   if(menu){const links=[...menu[1].matchAll(/href="([^"]+)"/g)].map(m=>m[1]);assert(links.length===5,file+': le menu doit avoir cinq liens');nav.push(JSON.stringify(links));}
   for(const match of html.matchAll(/\b(href|src)="([^"]+)"/g)){
    const url=decode(match[2]);if(!url||/^(https?:|mailto:|tel:|data:)/.test(url))continue;
-   const [target,hash]=url.split('#');const targetFile=target||file;
+   const [address,hash]=url.split('#');const target=address.replace(/\?v=\w+$/,'');const targetFile=target||file;
    // Une photo manquante vient d'une saisie : la signaler sans bloquer tout le site.
    if(!fs.existsSync(path.join(out,targetFile))){if(targetFile.startsWith('images/')){warn(file+' : photo introuvable '+url);continue;}throw new Error(file+': ressource introuvable '+url);}
    if(hash&&targetFile.endsWith('.html'))assert((texts.get(targetFile)||'').includes('id="'+hash+'"'),file+': ancre introuvable '+url);
