@@ -59,10 +59,14 @@ function decorateShell(html) {
 // ou un ancien script avec une page neuve.
 const version = (name) => require('crypto').createHash('sha1').update(fs.readFileSync(path.join(root, name))).digest('hex').slice(0, 8);
 const versioned = (html) => html.replace(/(<(?:script src|link rel="stylesheet" href)=")([\w-]+\.(?:js|css))"/g, (_, tag, name) => tag + name + '?v=' + version(name) + '"');
+// Empreinte de tout le site, comparée par fraicheur.js à celle de la page affichée.
+const build = fs.readdirSync(root).filter((name) => /\.(html|js|css|json)$/.test(name)).concat('scripts/build-site.js').sort()
+  .reduce((hash, name) => hash.update(name).update(fs.readFileSync(path.join(root, name))), require('crypto').createHash('sha1')).digest('hex').slice(0, 12);
+fs.writeFileSync(path.join(out, 'version.txt'), build);
 // Titre de l'onglet et texte montré par Google : repris du titre et de
 // l'introduction de la page, donc modifiables dans le CMS sans champ de plus.
 function write(name, html, title, intro) {
-  const head = html
+  const head = html.replace('<html lang="fr">', '<html lang="fr" data-build="' + build + '">')
     .replace(/<title>[\s\S]*?<\/title>/, () => '<title>' + esc(title) + '</title>')
     .replace(/<meta name="description"[^>]*>/, () => '<meta name="description" content="' + esc(intro || title) + '"/>');
   fs.writeFileSync(path.join(out, name), versioned(removeDataScripts(decorateShell(head))));

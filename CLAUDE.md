@@ -32,7 +32,8 @@ Content lives in JSON files; HTML pages are shells with empty mount points.
   the page has `events`.
 - `atelier.html` and `nalla.html` are kept old URLs that redirect.
 - `menu.js`: menu folded behind a button up to 960px wide. The build adds a
-  content hash to CSS/JS URLs, so no visitor mixes a new page with an old style.
+  content hash to CSS/JS URLs, and `fraicheur.js` reloads a page once when
+  `version.txt` shows it was republished (GitHub Pages caches HTML 10 min).
 - `reveal.js`: scroll fade-in (`.rv`). `style.css`: the only stylesheet.
   Fonts from Google Fonts; no framework, no npm, no `package.json`.
 
