@@ -18,13 +18,13 @@ Content lives in JSON files; HTML pages are shells with empty mount points.
 
 | JSON | Page(s) | Browser script |
 |---|---|---|
-| `site.json` (name, location, phone, email, WhatsApp) | brand + footer of every page | `site.js` |
-| `homepage.json` (+ `works.json`, `artists.json`) | `index.html` | `home.js` |
+| `site.json` (name, menu names, location, phone, email, WhatsApp) | brand, menu + footer of every page | `site.js` |
+| `homepage.json` | `index.html` | `home.js` |
 | `works.json` (series → works) | `oeuvres.html` | `works.js` + `lightbox.js` |
-| `artists.json` | `artistes.html`, `nalla-thioye.html` | `artists.js` |
+| `artists.json` | `artistes.html`, one `<slug>.html` per artist (built from the `nalla-thioye.html` shell) | `artists.js` |
 | `gallery.json` + `atelier.json` | `galerie.html` (`#atelier`, `#visiter`) | `gallery.js` |
 | `customisation.json` | `customisation.html` | `editorial-page.js` (`data-source`) |
-| `exposition.json` (`events[]`) | `exposition.html` | `editorial-page.js` + `event-status.js` |
+| `exposition.json` (`events[]`) (single list; `year` required, dates optional) | `exposition.html` | `editorial-page.js` + `event-status.js` |
 
 - `render-content.js` is **the single renderer** (UMD: `GalleryContent(ctx)` in
   the browser, `require(...)(ctx)` in Node). Change rendering there, never a
@@ -41,9 +41,9 @@ to `dist/` (git-ignored), pre-renders every page from the JSON (so the
 published HTML works without JS), strips the data scripts, then runs
 `scripts/check-site.js`, which **fails the build** on: duplicate ids, a menu
 not exactly the 5 same links on every page, a missing local file or anchor,
-empty home selection, the trouser photo (`img_0515_original.jpeg`) not
-exactly once and before the Téngado section, bad/duplicate event ids or
-dates, works lost between `works.json` and `oeuvres.html`.
+missing home image, missing exhibitions, works lost between `works.json` and
+`oeuvres.html`. Nothing Nalla can type in the CMS may fail the build: a missing
+photo or inverted dates only log a warning, duplicate names get a number.
 
 `.github/workflows/publish.yml` runs that build on every push to `main` and
 deploys `dist/` to Pages (~30 s). A failed check = nothing published, the old
@@ -51,7 +51,7 @@ site stays up: check with `gh run list -R CartmanRolex/Galerie-Weurseuk`.
 
 Always run the build locally before pushing, then `rm -rf dist`.
 
-Event status (À venir / En cours / Passée) uses today's date in
+Event status (À venir / En cours, nothing once past) uses today's date in
 `Africa/Dakar`, at build time and again on each visit (`event-status.js`).
 
 ### The CMS (Nalla edits the site directly)
@@ -66,18 +66,36 @@ DecapBridge dashboard.
 Consequences:
 - **`git pull --rebase` before any work and before pushing**: Nalla commits
   to `main` at any time.
+- `config.yml` lists one entry per page, in the site's menu order. Every field
+  must have a visible effect (or say so in its hint); remove it otherwise.
+- **Every visible text is editable in the CMS**: never hard-code one in the HTML
+  or JS. Short words (labels, buttons) live in the `labels` object of the page's
+  JSON, folded as « Petits mots de la page »; menu names in `site.json` `menu`.
+  Tab titles and Google descriptions derive from each page's title and intro.
+  Only date phrasing and work counts are computed.
 - A new field in a JSON must be added to `admin/config.yml` too, or the CMS
   cannot edit it (and may drop it on save). Keep field names stable: renaming
   one orphans existing content.
 - `admin/index.html` only holds iOS fixes; never style Decap's generated
   classes (it emptied the form on Android once).
 
+## Visual system
+
+`style.css` starts with the shared tokens: colours, one type scale (`--t-*`),
+one spacing unit (`--space`, `--gap`) and one 5/7 column axis (`--split`,
+heading left, content right). Reuse them instead of adding one-off values.
+Labels stay in sentence case. The painted stripe (`--liston`) appears once per
+page, under the opening. Catalogue works are never cropped.
+`.page-head` holds only `h1` + `.lead` and has the same height on every page.
+No button may link to another page of the site (the check enforces it), except the one
+on the home page.
+
 ## Rules
 
 - Never invent facts: no dimension units, prices, dates, addresses or
   exhibitions that are not in the content. Factual updates are Nalla's, via
   the CMS. A per-event address is not the gallery's permanent address.
-- Escape everything through `esc()` / `safeUrl()`; only `<em>`/`<strong>` are
+- Escape everything through `esc()` (links: `fullUrl()` / `mapUrl()`); only `<em>`/`<strong>` are
   allowed in rich fields (`rich()`).
 - The whole repo is published (except `.git`, `dist`, `node_modules`,
   `CLAUDE.md`): no secrets, no private notes in it.

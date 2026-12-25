@@ -1,31 +1,10 @@
 {
   "title": "Expositions",
-  "eyebrow": "À la galerie et ailleurs",
   "intro": "Les expositions de la galerie et les participations de Nalla Thioye, avec les informations propres à chaque rendez-vous.",
   "events": [
     {
-      "id": "venise-2026",
-      "title": "Fissures of Light – Diaspora: Dissonances in Fa Minor",
-      "kind": "Participation de Nalla Thioye",
-      "location": "Palazzo Donà dalle Rose, Venise, Italie",
-      "start": "2026-05-09",
-      "end": "2026-11-22",
-      "date_note": "Dates de la manifestation.",
-      "description": "Participation organisée par l’association Tissali Arts & Cultures, avec la Fondazione Donà dalle Rose. Le travail présenté explore la mémoire, l’identité, l’héritage culturel et les liens entre l’humain, la mer et la spiritualité."
-    },
-    {
-      "id": "dakart-2026",
-      "title": "Dak’Art 2026 : (Anti)fragilité",
-      "kind": "Rendez-vous artistique à Dakar",
-      "location": "Dakar, Sénégal",
-      "start": "2026-11-19",
-      "end": "2026-12-19",
-      "description": "Sous la direction artistique de Morad Montazami, la 16e Biennale de l’Art africain contemporain explore la fragilité comme une force de création, de transformation, de solidarité et de réparation."
-    },
-    {
-      "id": "crack-in-everything-2026",
       "title": "There is a Crack in Everything",
-      "kind": "Exposition collective à Ngor",
+      "year": "2026",
       "location": "Île de Ngor, Sénégal",
       "start": "2026-11-23",
       "end": "2026-12-20",
@@ -40,6 +19,76 @@
       "address": "Rue 01 Cheik El Hadji Mbaye Seck / Chemin de l’Océan (des Écrivains)",
       "map_url": "https://www.google.com/maps?q=14.756829,-17.513038",
       "description": "Une exposition collective réunissant quatre artistes à Ngor."
+    },
+    {
+      "title": "Dak’Art 2026 : (Anti)fragilité",
+      "year": "2026",
+      "location": "Dakar, Sénégal",
+      "start": "2026-11-19",
+      "end": "2026-12-19",
+      "description": "Sous la direction artistique de Morad Montazami, la 16e Biennale de l’Art africain contemporain explore la fragilité comme une force de création, de transformation, de solidarité et de réparation."
+    },
+    {
+      "title": "Fissures of Light – Diaspora: Dissonances in Fa Minor",
+      "year": "2026",
+      "location": "Palazzo Donà dalle Rose, Venise, Italie",
+      "start": "2026-05-09",
+      "end": "2026-11-22",
+      "date_note": "Dates de la manifestation.",
+      "description": "Participation organisée par l’association Tissali Arts & Cultures, avec la Fondazione Donà dalle Rose. Le travail présenté explore la mémoire, l’identité, l’héritage culturel et les liens entre l’humain, la mer et la spiritualité."
+    },
+    {
+      "title": "Parcours de Dakar — 14ᵉ édition",
+      "year": "2025",
+      "location": "Dakar"
+    },
+    {
+      "title": "Exposition à la Galerie Weurseuk",
+      "year": "2025"
+    },
+    {
+      "title": "Foire internationale Art Capital · Salon",
+      "year": "2025",
+      "location": "Paris"
+    },
+    {
+      "title": "Dak'Art Biennale OFF",
+      "year": "2024",
+      "location": "Fondation Léopold Sédar Senghor & Fondazione Donà dalle Rose"
+    },
+    {
+      "title": "Exposition collective",
+      "year": "2024",
+      "location": "Centre Culturel de Ngor"
+    },
+    {
+      "title": "Exposition internationale",
+      "year": "2024",
+      "location": "Espagne"
+    },
+    {
+      "title": "Parcours de Dakar — 12ᵉ édition",
+      "year": "2023"
+    },
+    {
+      "title": "Résidence",
+      "year": "2023",
+      "location": "Loman Art House"
+    },
+    {
+      "title": "Dak'Art OFF",
+      "year": "2022",
+      "location": "La Symphonie des Arts"
     }
-  ]
+  ],
+  "labels": {
+    "upcoming": "À venir",
+    "current": "En cours",
+    "with": "Avec",
+    "practical": "Informations pratiques",
+    "opening": "Vernissage",
+    "hours": "Horaires",
+    "address": "Adresse",
+    "map": "Voir le lieu sur la carte"
+  }
 }

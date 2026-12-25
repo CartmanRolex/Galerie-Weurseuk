@@ -1,22 +1,22 @@
 {
-  "eyebrow": "Art contemporain · Dakar",
   "title": "La galerie",
   "intro": "Un espace dédié à la promotion de l'art contemporain et à la découverte de nouveaux talents. Au cœur de Dakar, un lieu de rencontre pour les artistes, les amateurs d'art et les curieux.",
   "sections": [
     {
       "title": "Notre mission",
-      "text": "Nous nous engageons à promouvoir la diversité culturelle et à encourager la créativité sous toutes ses formes. La galerie est un espace ouvert à tous, où les artistes exposent leurs œuvres et partagent leur vision du monde.",
-      "button_label": "",
-      "button_url": ""
+      "text": "Nous nous engageons à promouvoir la diversité culturelle et à encourager la créativité sous toutes ses formes. La galerie est un espace ouvert à tous, où les artistes exposent leurs œuvres et partagent leur vision du monde."
     },
     {
       "title": "Nos expositions",
-      "text": "Nous organisons régulièrement des expositions temporaires et permanentes, mettant en valeur les œuvres d'artistes locaux et internationaux. De la peinture à la sculpture, de la gravure à la photographie et aux installations, nous proposons une variété de styles et de techniques.",
-      "button_label": "Découvrir les expositions",
-      "button_url": "exposition.html"
+      "text": "Nous organisons régulièrement des expositions temporaires et permanentes, mettant en valeur les œuvres d'artistes locaux et internationaux. De la peinture à la sculpture, de la gravure à la photographie et aux installations, nous proposons une variété de styles et de techniques."
     }
   ],
   "contact_title": "Visiter la galerie",
   "contact_text": "Les visites de la galerie et de l’atelier se font sur rendez-vous. Contactez-nous pour convenir d’un horaire et préparer votre venue.",
-  "whatsapp_label": "Nous écrire"
+  "whatsapp_label": "Préparer une visite sur WhatsApp",
+  "labels": {
+    "whatsapp": "Rendez-vous",
+    "phone": "Téléphone",
+    "email": "Email"
+  }
 }

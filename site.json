@@ -4,5 +4,13 @@
   "country": "Sénégal",
   "phone": "+221 77 681 77 15",
   "email": "thioyenalla925@gmail.com",
-  "whatsapp": "221776817715"
+  "whatsapp": "221776817715",
+  "menu": {
+    "works": "Œuvres",
+    "artists": "Artistes",
+    "exhibitions": "Expositions",
+    "custom": "Créations sur mesure",
+    "gallery": "La galerie"
+  },
+  "whatsapp_label": "WhatsApp"
 }

@@ -1,5 +1,4 @@
 {
-  "eyebrow": "Catalogue",
   "page_title": "Les œuvres",
   "page_intro": "Des pièces uniques, signées. Les informations disponibles figurent sous chaque œuvre ; contactez la galerie pour une acquisition.",
   "series": [
@@ -85,5 +84,13 @@
         }
       ]
     }
-  ]
+  ],
+  "labels": {
+    "one": "œuvre",
+    "many": "œuvres",
+    "about": "À propos de cette série",
+    "ask": "Demander cette œuvre",
+    "ask_before": "Bonjour, je suis intéressé(e) par l'œuvre",
+    "ask_after": "Est-elle disponible ?"
+  }
 }

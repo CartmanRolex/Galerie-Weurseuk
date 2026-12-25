@@ -19,7 +19,7 @@
         '<h2 class="lb-title"></h2>' +
         '<p class="lb-meta"></p>' +
         '<p class="lb-desc"></p>' +
-        '<a class="btn lb-ask" target="_blank" rel="noopener" hidden>Demander cette œuvre</a>' +
+        '<a class="btn lb-ask" target="_blank" rel="noopener" hidden></a>' +
       '</div>' +
     '</div>';
   document.body.appendChild(box);
@@ -53,11 +53,13 @@
     metaEl.textContent = el.dataset.meta || '';
     descEl.textContent = el.dataset.desc || '';
     var number = whatsappNumber();
-    askLink.hidden = !number;
+    var words = (el.closest('.serie') || el).dataset;
+    askLink.textContent = words.ask || '';
+    askLink.hidden = !number || !words.ask;
     if (number) {
       var work = '« ' + (el.dataset.title || '') + ' »' + (el.dataset.artist ? ' de ' + el.dataset.artist : '');
       askLink.href = 'https://wa.me/' + number + '?text=' +
-        encodeURIComponent('Bonjour, je suis intéressé(e) par l\'œuvre ' + work + '. Est-elle disponible ?');
+        encodeURIComponent((words.askBefore || '') + ' ' + work + '. ' + (words.askAfter || ''));
     }
   }
 

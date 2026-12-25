@@ -1,6 +1,7 @@
 (function(){
+ const load=url=>fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(url+': '+r.status);return r.json();});
  const mount=document.getElementById('editorial-page');if(!mount)return;
- fetch(mount.dataset.source,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(page=>{
+ load(mount.dataset.source).then(page=>{
   document.title=page.title+' · Galerie Weurseuk';
   const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=page.intro||'';
   mount.innerHTML=GalleryContent({}).renderEditorial(page);

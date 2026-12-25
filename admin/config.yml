@@ -37,218 +37,189 @@ public_folder: images
 
 locale: fr
 
+# Une entrée par page, dans l'ordre du menu du site ; dans chaque entrée, les
+# champs suivent la page de haut en bas. Tout texte visible du site a un champ
+# ici (les mots courts sont repliés dans « Petits mots de la page »). Chaque champ
+# est affiché sur le site, sauf mention contraire dans son aide.
 collections:
-  - name: reglages
-    label: Réglages du site
-    files:
-      - name: site
-        label: Identité et coordonnées
-        file: site.json
-        format: json
-        fields:
-          - { label: Nom du site, name: name, widget: string }
-          - { label: Ville ou quartier, name: location, widget: string, required: false }
-          - { label: Pays, name: country, widget: string, required: false }
-          - { label: Téléphone, name: phone, widget: string, required: false }
-          - { label: Email, name: email, widget: string, required: false }
-          - label: Numéro WhatsApp
-            name: whatsapp
-            widget: string
-            required: false
-            hint: Chiffres uniquement avec l'indicatif du pays, par exemple 221776817715.
-
-  - name: artistes
-    label: Artistes
-    files:
-      - name: artists
-        label: Fiches artistes
-        file: artists.json
-        format: json
-        description: Les pages artistes du site.
-        fields:
-          - { label: Page Artistes — petit titre, name: eyebrow, widget: string, required: false }
-          - { label: Page Artistes — titre, name: page_title, widget: string }
-          - { label: Page Artistes — introduction, name: page_intro, widget: text, required: false }
-          - label: Artistes
-            name: artists
-            widget: list
-            label_singular: Artiste
-            summary: '{{fields.name}}'
-            fields:
-              - label: Nom
-                name: name
-                widget: string
-              - label: Sous-titre
-                name: role
-                widget: string
-                hint: Affiché au-dessus du nom, par exemple « Artiste visuel · Sénégal ».
-              - label: Discipline et ville
-                name: discipline
-                widget: string
-                required: false
-                hint: Affiché sur la page Artistes, par exemple « Peinture, gravure · Ngor, Dakar ».
-              - label: Lieu et pays
-                name: location
-                widget: string
-                required: false
-                hint: Affiché dans la section contact, par exemple « Ngor, Dakar — Sénégal ».
-              - label: Présentation
-                name: intro
-                widget: text
-                required: false
-              - label: Portrait
-                name: portrait
-                widget: image
-                required: false
-              - label: Description du portrait
-                name: portrait_alt
-                widget: string
-                required: false
-                hint: Pour les personnes qui ne voient pas l'image.
-              - label: Crédit photo
-                name: portrait_credit
-                widget: string
-                required: false
-              - label: Encart — étiquette
-                name: highlight_tag
-                widget: string
-                required: false
-                hint: Laisser vide pour masquer l'encart doré.
-              - label: Encart — texte
-                name: highlight_text
-                widget: text
-                required: false
-                hint: Les balises <em>…</em> mettent en italique.
-              - label: Encart — lien vers l’exposition
-                name: highlight_url
-                widget: string
-                required: false
-              - label: Titre du texte d'intention
-                name: statement_title
-                widget: string
-                required: false
-                default: Note d'intention
-              - label: Texte d'intention
-                name: statement
-                widget: text
-                required: false
-              - label: Expositions
-                name: exhibitions
-                widget: list
-                required: false
-                label_singular: Année
-                summary: '{{fields.year}}'
-                fields:
-                  - label: Année
-                    name: year
-                    widget: string
-                  - label: Lignes
-                    name: items
-                    widget: list
-                    field:
-                      label: Exposition
-                      name: item
-                      widget: string
-
-  - name: catalogue
-    label: Catalogue
-    files:
-      - name: works
-        label: Œuvres
-        file: works.json
-        format: json
-        description: Les toiles affichées sur la page Œuvres du site.
-        fields:
-          - { label: Page Œuvres — petit titre, name: eyebrow, widget: string, required: false }
-          - { label: Page Œuvres — titre, name: page_title, widget: string }
-          - { label: Page Œuvres — introduction, name: page_intro, widget: text, required: false }
-          - label: Séries
-            name: series
-            widget: list
-            label_singular: Série
-            summary: '{{fields.name}}'
-            fields:
-              - label: Nom de la série
-                name: name
-                widget: string
-                hint: Affiché en titre, par exemple « Braises ».
-              - label: Présentation de la série
-                name: description
-                widget: text
-                required: false
-                hint: Texte commun affiché une seule fois avant les œuvres.
-              - label: Œuvres
-                name: works
-                widget: list
-                label_singular: Œuvre
-                summary: '{{fields.title}}'
-                fields:
-                  - label: Titre
-                    name: title
-                    widget: string
-                  - label: Artiste
-                    name: artist
-                    widget: string
-                    default: Nalla Thioye
-                  - label: Technique
-                    name: medium
-                    widget: string
-                    default: Acrylique sur toile
-                    hint: Par exemple « Huile sur toile ».
-                  - label: Photo
-                    name: image
-                    widget: image
-                  - label: Description courte de l'image
-                    name: alt
-                    widget: string
-                    required: false
-                    hint: Pour les personnes qui ne voient pas l'image.
-                  - label: Description
-                    name: description
-                    widget: text
-                    required: false
-                    hint: Texte affiché quand on clique sur l'œuvre.
-                  - { label: Dimensions, name: dimensions, widget: string, required: false, hint: "Indiquer l’unité si elle est connue ; ne pas la déduire." }
-                  - { label: Année, name: year, widget: string, required: false }
-                  - { label: Prix, name: price, widget: string, required: false, hint: Laisser vide pour ne rien afficher. }
-                  - label: Disponibilité
-                    name: availability
-                    widget: select
-                    required: false
-                    options: [Disponible, Réservée, Vendue]
-                  - { label: Référence, name: reference, widget: string, required: false }
-
   - name: pages
-    label: Pages
+    label: Pages du site
+    description: Choisir la page à modifier. Les cases suivent la page de haut en bas. Après « Publier », le site se met à jour en une ou deux minutes.
+    editor: { preview: false }
     files:
       - name: homepage
         label: Accueil
         file: homepage.json
         format: json
         fields:
-          - { label: Grande image, name: hero_image, widget: image }
-          - { label: Description de l'image, name: hero_alt, widget: string, required: false }
-          - { label: Petit titre, name: eyebrow, widget: string, required: false }
+          - { label: Grande image, name: hero_image, widget: image, hint: Affichée en plein écran. Une photo large et nette rend mieux. }
+          - { label: Description de l'image, name: hero_alt, widget: string, required: false, hint: Pour les personnes qui ne voient pas l'image. }
+          - { label: Petite ligne au-dessus du titre, name: eyebrow, widget: string, required: false }
           - { label: Titre principal, name: title, widget: string }
-          - { label: Partie du titre en italique, name: title_emphasis, widget: string, required: false }
-          - { label: Introduction, name: intro, widget: text, required: false }
-          - { label: Premier bouton — texte, name: primary_label, widget: string, required: false }
-          - { label: Premier bouton — lien, name: primary_url, widget: string, required: false }
-          - { label: Deuxième bouton — texte, name: secondary_label, widget: string, required: false }
-          - { label: Deuxième bouton — lien, name: secondary_url, widget: string, required: false }
-          - { label: Bloc rencontre — titre, name: meeting_title, widget: string, required: false }
-          - { label: Bloc rencontre — texte, name: meeting_text, widget: text, required: false }
-          - { label: Bloc rencontre — bouton, name: meeting_label, widget: string, required: false }
-          - { label: Bloc rencontre — lien, name: meeting_url, widget: string, required: false }
-          - { label: Titre des séries mises en avant, name: featured_label, widget: string, required: false }
+          - { label: Suite du titre en doré, name: title_emphasis, widget: string, required: false }
+          - { label: Introduction, name: intro, widget: text, required: false, hint: Google montre aussi ce texte. }
+          - { label: Texte du bouton doré, name: primary_label, widget: string, required: false, hint: Ce bouton ouvre la page des œuvres. }
+          - { label: Bas de page — titre, name: meeting_title, widget: string, required: false }
+          - { label: Bas de page — texte, name: meeting_text, widget: text, required: false }
+
+      - name: works
+        label: Œuvres
+        file: works.json
+        format: json
+        fields:
+          - { label: Titre de la page, name: page_title, widget: string }
+          - { label: Introduction, name: page_intro, widget: text, required: false, hint: Deux ou trois lignes au maximum. }
+          - label: Séries
+            name: series
+            widget: list
+            label_singular: Série
+            summary: '{{fields.name}}'
+            fields:
+              - { label: Nom de la série, name: name, widget: string, hint: "Un nom différent pour chaque série, par exemple « Braises »." }
+              - { label: À propos de cette série, name: description, widget: text, required: false, hint: Texte à déplier au-dessus des œuvres. }
+              - label: Œuvres
+                name: works
+                widget: list
+                label_singular: Œuvre
+                summary: '{{fields.title}}'
+                fields:
+                  - { label: Titre, name: title, widget: string }
+                  - { label: Artiste, name: artist, widget: string, default: Nalla Thioye }
+                  - { label: Photo, name: image, widget: image, hint: La photo entière est affichée, sans recadrage. }
+                  - { label: Description de l'image, name: alt, widget: string, required: false, hint: Pour les personnes qui ne voient pas l'image. }
+                  - { label: Technique, name: medium, widget: string, default: Acrylique sur toile, hint: Par exemple « Huile sur toile ». }
+                  - { label: Dimensions, name: dimensions, widget: string, required: false, hint: "Indiquer l’unité si elle est connue ; ne pas la déduire." }
+                  - { label: Année, name: year, widget: string, required: false }
+                  - { label: Prix, name: price, widget: string, required: false, hint: Laisser vide pour ne rien afficher. }
+                  - { label: Disponibilité, name: availability, widget: select, required: false, options: [Disponible, Réservée, Vendue] }
+                  - { label: Texte, name: description, widget: text, required: false, hint: Affiché quand on clique sur l'œuvre. }
+                  - { label: Référence, name: reference, widget: string, required: false, hint: Pour votre suivi. Non affichée sur le site. }
+          - label: Petits mots de la page
+            name: labels
+            widget: object
+            collapsed: true
+            hint: "Mots courts déjà écrits sur la page. À ouvrir seulement pour en changer un."
+            fields:
+              - { label: "Le mot « œuvre » après le chiffre 1", name: one, widget: string, default: "œuvre", hint: "Le chiffre est compté tout seul." }
+              - { label: "Le mot « œuvres » après les autres chiffres", name: many, widget: string, default: "œuvres" }
+              - { label: "Ligne à déplier sous une série", name: about, widget: string, default: "À propos de cette série" }
+              - { label: "Bouton quand une œuvre est agrandie", name: ask, widget: string, default: "Demander cette œuvre", hint: "Ce bouton ouvre WhatsApp avec un message déjà écrit." }
+              - { label: "Message WhatsApp — début", name: ask_before, widget: string, default: "Bonjour, je suis intéressé(e) par l'œuvre", hint: "Le titre de l'œuvre et le nom de l'artiste s'ajoutent tout seuls après." }
+              - { label: "Message WhatsApp — fin", name: ask_after, widget: string, default: "Est-elle disponible ?" }
+
+      - name: artists
+        label: Artistes
+        file: artists.json
+        format: json
+        fields:
+          - { label: Titre de la page, name: page_title, widget: string }
+          - { label: Introduction, name: page_intro, widget: text, required: false, hint: Deux ou trois lignes au maximum. }
+          - label: Artistes
+            name: artists
+            widget: list
+            label_singular: Artiste
+            summary: '{{fields.name}}'
+            min: 1
+            max: 50
+            hint: Avec un seul artiste, sa présentation s'affiche directement. À partir de deux, la page montre des vignettes et chaque artiste a sa propre page, créée automatiquement.
+            fields:
+              - { label: Nom, name: name, widget: string, hint: "Sert aussi d'adresse à sa page : un nom différent pour chaque artiste." }
+              - { label: Introduction, name: intro, widget: text, required: false, hint: Deux ou trois lignes au maximum. }
+              - { label: Portrait, name: portrait, widget: image, required: false }
+              - { label: Description du portrait, name: portrait_alt, widget: string, required: false, hint: Pour les personnes qui ne voient pas l'image. }
+              - { label: Crédit photo, name: portrait_credit, widget: string, required: false }
+              - { label: Sous-titre, name: role, widget: string, required: false, hint: "Affiché à côté du portrait, par exemple « Artiste visuel · Sénégal »." }
+              - { label: Titre du texte, name: statement_title, widget: string, required: false }
+              - { label: Texte, name: statement, widget: text, required: false }
+              - { label: Discipline et ville, name: discipline, widget: string, required: false, hint: "Affiché sous la vignette quand il y a plusieurs artistes." }
+
+      - name: exposition
+        label: Expositions
+        file: exposition.json
+        format: json
+        fields:
+          - { label: Titre de la page, name: title, widget: string }
+          - { label: Introduction, name: intro, widget: text, required: false, hint: Deux ou trois lignes au maximum. }
+          - label: Expositions et participations
+            name: events
+            widget: list
+            label_singular: Exposition
+            add_to_top: true
+            summary: '{{fields.year}} · {{fields.title}}'
+            hint: Un titre et une année suffisent. Le site classe la liste tout seul, l'année la plus récente en premier.
+            fields:
+              - { label: Titre, name: title, widget: string }
+              - { label: Année, name: year, widget: string, pattern: ['^[0-9]{4}$', 'Quatre chiffres, par exemple 2026'] }
+              - { label: Lieu, name: location, widget: string, required: false }
+              - { label: Date de début, name: start, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false, required: false, default: '', hint: "Laisser vide si la date exacte n'est pas connue. Le site écrit la phrase tout seul : « Du 9 mai au 22 novembre 2026 »." }
+              - { label: Date de fin, name: end, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false, required: false, default: '' }
+              - { label: Précision sur les dates, name: date_note, widget: string, required: false, hint: "Pour écrire les dates à votre façon, laisser les deux dates vides et écrire ici." }
+              - { label: Présentation, name: description, widget: text, required: false }
+              - label: Artistes participants
+                name: artists
+                widget: list
+                required: false
+                label_singular: Artiste
+                field: { label: Nom, name: name, widget: string }
+              - { label: Vernissage, name: opening, widget: string, required: false, hint: "Par exemple « 22 novembre 2026, de 11 h à 18 h »." }
+              - { label: Horaires, name: hours, widget: string, required: false }
+              - { label: Adresse, name: address, widget: string, required: false }
+              - { label: Lien Google Maps, name: map_url, widget: string, required: false, hint: "Dans Google Maps, appuyer sur Partager, copier le lien et le coller ici." }
+          - label: Petits mots de la page
+            name: labels
+            widget: object
+            collapsed: true
+            hint: "Mots courts déjà écrits sur la page. À ouvrir seulement pour en changer un."
+            fields:
+              - { label: "Exposition pas encore commencée", name: upcoming, widget: string, default: "À venir", hint: "Affiché et retiré tout seul selon les dates." }
+              - { label: "Exposition en ce moment", name: current, widget: string, default: "En cours", hint: "Affiché et retiré tout seul selon les dates." }
+              - { label: "Mot avant le nom des artistes", name: with, widget: string, default: "Avec" }
+              - { label: "Ligne à déplier", name: practical, widget: string, default: "Informations pratiques" }
+              - { label: "Mot devant le vernissage", name: opening, widget: string, default: "Vernissage" }
+              - { label: "Mot devant les horaires", name: hours, widget: string, default: "Horaires" }
+              - { label: "Mot devant l'adresse", name: address, widget: string, default: "Adresse" }
+              - { label: "Lien vers la carte", name: map, widget: string, default: "Voir le lieu sur la carte" }
+
+      - name: customisation
+        label: Créations sur mesure
+        file: customisation.json
+        format: json
+        fields:
+          - { label: Titre de la page, name: title, widget: string }
+          - { label: Introduction, name: intro, widget: text, required: false, hint: Deux ou trois lignes au maximum. }
+          - label: Blocs de contenu
+            name: sections
+            widget: list
+            required: false
+            label_singular: Bloc
+            summary: '{{fields.title}}'
+            fields: &bloc_illustre
+              - { label: Titre, name: title, widget: string }
+              - { label: Texte, name: text, widget: text, required: false }
+              - { label: Image, name: image, widget: image, required: false }
+              - { label: Description de l'image, name: image_alt, widget: string, required: false, hint: Pour les personnes qui ne voient pas l'image. }
+              - { label: Légende, name: caption, widget: string, required: false, hint: Affichée seulement s'il y a une image. }
+          - { label: Bouton — texte, name: cta_label, widget: string, required: false, hint: Affiché sous le premier bloc. }
+          - { label: Bouton — lien, name: cta_url, widget: string, required: false, hint: "Un lien WhatsApp, par exemple https://wa.me/221776817715. Un lien vers une page du site n'est pas affiché, car le menu suffit." }
+          - { label: Photos — titre, name: gallery_title, widget: string, required: false }
+          - label: Photos
+            name: gallery
+            widget: list
+            required: false
+            label_singular: Photo
+            summary: '{{fields.alt}}'
+            fields:
+              - { label: Image, name: image, widget: image }
+              - { label: Description de l'image, name: alt, widget: string, required: false, hint: Pour les personnes qui ne voient pas l'image. }
+              - { label: Légende, name: caption, widget: string, required: false }
+
       - name: gallery
         label: La galerie
         file: gallery.json
         format: json
         fields:
-          - { label: Petit titre, name: eyebrow, widget: string, required: false }
-          - { label: Titre principal, name: title, widget: string }
-          - { label: Introduction, name: intro, widget: text, required: false }
+          - { label: Titre de la page, name: title, widget: string }
+          - { label: Introduction, name: intro, widget: text, required: false, hint: Deux ou trois lignes au maximum. }
           - label: Blocs de contenu
             name: sections
             widget: list
@@ -258,162 +229,59 @@ collections:
             fields:
               - { label: Titre, name: title, widget: string }
               - { label: Texte, name: text, widget: text, required: false }
-              - { label: Bouton — texte, name: button_label, widget: string, required: false }
-              - { label: Bouton — lien, name: button_url, widget: string, required: false }
-          - { label: Contact — titre, name: contact_title, widget: string, required: false }
-          - { label: Contact — texte, name: contact_text, widget: text, required: false }
-          - { label: WhatsApp — texte du lien, name: whatsapp_label, widget: string, required: false }
+          - { label: Visite — titre, name: contact_title, widget: string, required: false }
+          - { label: Visite — texte, name: contact_text, widget: text, required: false }
+          - { label: Visite — texte à toucher pour WhatsApp, name: whatsapp_label, widget: string, required: false, hint: Le numéro se change dans « Menu et coordonnées ». }
+          - label: Petits mots de la page
+            name: labels
+            widget: object
+            collapsed: true
+            hint: "Mots courts déjà écrits sur la page. À ouvrir seulement pour en changer un."
+            fields:
+              - { label: "Mot au-dessus du lien WhatsApp", name: whatsapp, widget: string, default: "Rendez-vous" }
+              - { label: "Mot au-dessus du téléphone", name: phone, widget: string, default: "Téléphone" }
+              - { label: "Mot au-dessus de l'email", name: email, widget: string, default: "Email" }
+
       - name: atelier
-        label: Atelier — bloc de La galerie
+        label: La galerie — partie Atelier
         file: atelier.json
         format: json
-        fields: &editorial_page_fields
-          - label: Petit titre
-            name: eyebrow
-            widget: string
-            required: false
-          - label: Titre principal
-            name: title
-            widget: string
-          - label: Introduction
-            name: intro
-            widget: text
-            required: false
+        fields:
+          - { label: Titre, name: title, widget: string }
+          - { label: Introduction, name: intro, widget: text, required: false }
           - label: Blocs de contenu
             name: sections
             widget: list
             required: false
             label_singular: Bloc
             summary: '{{fields.title}}'
-            fields:
-              - label: Titre
-                name: title
-                widget: string
-              - label: Texte
-                name: text
-                widget: text
-                required: false
-              - label: Image
-                name: image
-                widget: image
-                required: false
-              - label: Description de l'image
-                name: image_alt
-                widget: string
-                required: false
-              - label: Légende
-                name: caption
-                widget: string
-                required: false
-          - { label: Titre de la galerie photos, name: gallery_title, widget: string, required: false }
-          - label: Galerie photos
-            name: gallery
-            widget: list
-            required: false
-            label_singular: Photo
-            summary: '{{fields.caption}}'
-            fields:
-              - label: Image
-                name: image
-                widget: image
-              - label: Description de l'image
-                name: alt
-                widget: string
-                required: false
-              - label: Légende
-                name: caption
-                widget: string
-                required: false
-          - label: Bouton sous l'introduction — libellé
-            name: cta_label
-            widget: string
-            required: false
-          - label: Bouton — lien
-            name: cta_url
-            widget: string
-            required: false
-            hint: Facultatif, seulement pour une vraie action (ex. commander une customisation). Les coordonnées sont déjà en bas de chaque page. Pour WhatsApp, utiliser « https://wa.me/221776817715 ». Un lien vers une page du site, par exemple « artistes.html », est aussi accepté.
-      - name: customisation
-        label: Créations sur mesure
-        file: customisation.json
-        format: json
-        fields: *editorial_page_fields
-      - name: exposition
-        label: Expositions
-        file: exposition.json
+            fields: *bloc_illustre
+
+  - name: reglages
+    label: Menu et coordonnées
+    description: Ce qui apparaît en haut et en bas de toutes les pages.
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Menu et coordonnées
+        file: site.json
         format: json
         fields:
-        - label: Petit titre
-          name: eyebrow
-          widget: string
-          required: false
-        - label: Titre
-          name: title
-          widget: string
-        - label: Introduction
-          name: intro
-          widget: text
-          required: false
-        - label: Événements
-          name: events
-          widget: list
-          summary: '{{fields.title}}'
-          fields:
-          - label: Identifiant du lien
-            name: id
-            widget: string
-            hint: 'Stable et unique, sans espace : venise-2026.'
-          - label: Titre
-            name: title
-            widget: string
-          - label: Nature du rendez-vous
-            name: kind
-            widget: string
-            hint: Exposition de la galerie, participation de l’artiste ou manifestation annoncée.
-          - label: Lieu
-            name: location
-            widget: string
-          - label: Date de début
-            name: start
-            widget: datetime
-            format: YYYY-MM-DD
-            date_format: DD/MM/YYYY
-            time_format: false
-          - label: Date de fin
-            name: end
-            widget: datetime
-            format: YYYY-MM-DD
-            date_format: DD/MM/YYYY
-            time_format: false
-          - label: Précision sur les dates
-            name: date_note
-            widget: text
-            required: false
-          - label: Présentation
-            name: description
-            widget: text
-            required: false
-          - label: Artistes participants
-            name: artists
-            widget: list
-            required: false
-            field:
-              label: Nom
-              name: name
-              widget: string
-          - label: Vernissage
-            name: opening
-            widget: string
-            required: false
-          - label: Horaires propres à cet événement
-            name: hours
-            widget: string
-            required: false
-          - label: Adresse propre à cet événement
-            name: address
-            widget: string
-            required: false
-          - label: Lien de la carte
-            name: map_url
-            widget: string
-            required: false
+          - { label: Nom du site, name: name, widget: string }
+          - label: Noms dans le menu
+            name: menu
+            widget: object
+            collapsed: true
+            hint: "Des noms courts, pour que le menu tienne sur un téléphone. Le grand titre d'une page se change dans la page elle-même."
+            fields:
+              - { label: Page des œuvres, name: works, widget: string, default: Œuvres }
+              - { label: Page des artistes, name: artists, widget: string, default: Artistes }
+              - { label: Page des expositions, name: exhibitions, widget: string, default: Expositions }
+              - { label: Page des créations sur mesure, name: custom, widget: string, default: Créations sur mesure }
+              - { label: Page de la galerie, name: gallery, widget: string, default: La galerie }
+          - { label: Ville ou quartier, name: location, widget: string, required: false }
+          - { label: Pays, name: country, widget: string, required: false, hint: Affiché sur la page La galerie. }
+          - { label: Téléphone, name: phone, widget: string, required: false }
+          - { label: Email, name: email, widget: string, required: false }
+          - { label: Numéro WhatsApp, name: whatsapp, widget: string, required: false, hint: "Avec l'indicatif du pays, sans zéro devant : 221776817715. Ce numéro sert à tous les liens WhatsApp, sauf au bouton de Créations sur mesure, qui a son propre lien." }
+          - { label: Mot du lien WhatsApp en bas de page, name: whatsapp_label, widget: string, default: WhatsApp }
