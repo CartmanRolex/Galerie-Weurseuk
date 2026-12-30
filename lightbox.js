@@ -63,19 +63,64 @@
     }
   }
 
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function onScreen(el) {
+    var r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight;
+  }
+
+  // La toile glisse de `from` à `to`. Navigateur ancien ou animations
+  // réduites : le changement est immédiat.
+  function morph(from, to, change) {
+    if (!document.startViewTransition || calm.matches) { change(); return; }
+    if (from) from.style.viewTransitionName = 'toile';
+    var moving = document.startViewTransition(function () {
+      if (from) from.style.viewTransitionName = '';
+      change();
+      var target = to();
+      if (target) target.style.viewTransitionName = 'toile';
+      if (target !== imgEl) return;
+      // Attendre la grande image, sans jamais bloquer la page.
+      return Promise.race([
+        imgEl.decode().catch(function () {}),
+        new Promise(function (done) { setTimeout(done, 400); })
+      ]);
+    });
+    function clean() {
+      imgEl.style.viewTransitionName = '';
+      items.forEach(function (el) { el.querySelector('img').style.viewTransitionName = ''; });
+    }
+    moving.ready.catch(function () {});
+    moving.finished.then(clean, clean);
+  }
+
   function open(i) {
     lastFocus = document.activeElement;
-    show(i);
-    box.classList.add('on');
-    document.body.classList.add('lb-locked');
-    closeBtn.focus();
+    morph(items[i].querySelector('img'), function () { return imgEl; }, function () {
+      show(i);
+      box.classList.add('on');
+      document.body.classList.add('lb-locked');
+      closeBtn.focus();
+    });
   }
 
   function close() {
-    box.classList.remove('on');
-    document.body.classList.remove('lb-locked');
-    imgEl.src = '';
-    if (lastFocus) lastFocus.focus();
+    if (!box.classList.contains('on')) return;
+    var thumb = items[index].querySelector('img');
+    morph(imgEl, function () { return onScreen(thumb) ? thumb : null; }, function () {
+      box.classList.remove('on');
+      document.body.classList.remove('lb-locked');
+      imgEl.src = '';
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    });
+  }
+
+  function step(by) {
+    show(index + by);
+    if (calm.matches || !imgEl.animate) return;
+    imgEl.animate([{ opacity: 0, transform: 'translateX(' + by * 24 + 'px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' });
   }
 
   function bind() {
@@ -94,15 +139,15 @@
   document.addEventListener('works:rendered', bind);
 
   closeBtn.addEventListener('click', close);
-  prevBtn.addEventListener('click', function () { show(index - 1); });
-  nextBtn.addEventListener('click', function () { show(index + 1); });
+  prevBtn.addEventListener('click', function () { step(-1); });
+  nextBtn.addEventListener('click', function () { step(1); });
   box.addEventListener('click', function (e) { if (e.target === box) close(); });
 
   document.addEventListener('keydown', function (e) {
     if (!box.classList.contains('on')) return;
     if (e.key === 'Escape') close();
-    else if (e.key === 'ArrowLeft') show(index - 1);
-    else if (e.key === 'ArrowRight') show(index + 1);
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
     else if (e.key === 'Tab') {
       var f = [closeBtn, prevBtn, nextBtn].concat(askLink.hidden ? [] : [askLink]);
       var at = f.indexOf(document.activeElement);
